@@ -35,6 +35,7 @@
   with_items: "{{ vault_wordpress_sites[site].slack_deploy_token }}"
   loop_control:
     loop_var: slack_deploy_token
+  no_log: true
   when:
     - vault_wordpress_sites[site].slack_deploy_token is defined
     - vault_wordpress_sites[site].slack_deploy_token | length > 0
